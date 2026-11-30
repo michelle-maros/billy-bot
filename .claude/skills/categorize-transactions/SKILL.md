@@ -1,6 +1,6 @@
 ---
 name: categorize-transactions
-description: Review uncategorized, low-confidence, or needs_review-flagged transactions in the live Supabase database and resolve their category with the user, learning merchant-to-category rules for next time. Use when the user asks to categorize transactions, "revisa las transacciones pendientes", clean up needs_review flags, fix a miscategorized transaction, or wants merchant-based auto-categorization for future (eventually email-sourced) imports.
+description: Review uncategorized, low-confidence, or needs_review-flagged transactions in the live Supabase database and resolve their category with the user, learning merchant-to-category rules for next time. Use when the user asks to categorize transactions, "review my pending transactions", clean up needs_review flags, fix a miscategorized transaction, or wants merchant-based auto-categorization for future (eventually email-sourced) imports.
 ---
 
 # Categorize Transactions

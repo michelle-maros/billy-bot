@@ -1,6 +1,6 @@
 ---
 name: goal-tracker
-description: Define, track, and review financial goals — savings targets, debt payoff plans, emergency fund progress. Use when the user asks to set a new goal, "how am I doing on my goal for X", "quiero ahorrar para Y", or wants goal progress checked against actual account balances.
+description: Define, track, and review financial goals — savings targets, debt payoff plans, emergency fund progress. Use when the user asks to set a new goal, "how am I doing on my goal for X", "I want to save for Y", or wants goal progress checked against actual account balances.
 ---
 
 # Goal Tracker
