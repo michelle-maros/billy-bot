@@ -1,0 +1,990 @@
+{
+  "account_type_cash": {
+    "en": "💵 Cash & savings",
+    "es": "💵 Efectivo y ahorros"
+  },
+  "account_type_credit_card": {
+    "en": "💳 Credit cards",
+    "es": "💳 Tarjetas de crédito"
+  },
+  "account_type_investment": {
+    "en": "📈 Investments",
+    "es": "📈 Inversión"
+  },
+  "btn_archivar": {
+    "en": "Archive",
+    "es": "Archivar"
+  },
+  "btn_cargar_mas": {
+    "en": "Load more",
+    "es": "Cargar más"
+  },
+  "btn_cerrar": {
+    "en": "Close",
+    "es": "Cerrar"
+  },
+  "btn_crear_cuenta": {
+    "en": "Create account",
+    "es": "Crear cuenta"
+  },
+  "btn_eliminar": {
+    "en": "Delete",
+    "es": "Eliminar"
+  },
+  "btn_filtros": {
+    "en": "Filters",
+    "es": "Filtros"
+  },
+  "btn_guardar": {
+    "en": "Save",
+    "es": "Guardar"
+  },
+  "btn_guardar_transferencia": {
+    "en": "Save transfer",
+    "es": "Guardar transferencia"
+  },
+  "btn_importar_del_ledger": {
+    "en": "Import contributions from the ledger",
+    "es": "Importar aportes del ledger"
+  },
+  "btn_limpiar_filtros": {
+    "en": "Clear",
+    "es": "Limpiar"
+  },
+  "btn_marcar_pagada": {
+    "en": "Mark as paid off",
+    "es": "Marcar como pagada"
+  },
+  "btn_reactivar": {
+    "en": "Reactivate",
+    "es": "Reactivar"
+  },
+  "caption_balance_no_rastreado": {
+    "en": "Shared-balance tracking starts {start}; expenses from before that aren't summarized above (they were settled another way), but do show up in the list below.",
+    "es": "El seguimiento del balance compartido empieza en {start}; los gastos de antes no se resumen arriba (se saldaron de otra forma), pero sí aparecen listados abajo."
+  },
+  "caption_esperado_segun_plan": {
+    "en": "Compared against the contributions the projection assumed.",
+    "es": "Comparado contra los aportes que asumía la proyección."
+  },
+  "caption_esperado_segun_prima": {
+    "en": "Estimated from the current premium over elapsed months. It will read low: your early premiums were smaller. Load the projection for a real comparison.",
+    "es": "Estimado con la prima actual por los meses transcurridos. Va a salir bajo: tus primas de los primeros años eran menores. Carga la proyección para una comparación real."
+  },
+  "caption_gastos_hogar_intro": {
+    "en": "The real balance of expenses split 50/50 with {partner}. Their expenses arrive automatically from the Telegram bot; yours are marked with the 'Shared with partner' checkbox when adding a transaction in Transactions.",
+    "es": "El balance real de gastos compartidos 50/50 con {partner}. Sus gastos llegan solos desde el bot de Telegram; los tuyos se marcan con la casilla 'Compartido con pareja' al agregar una transacción en Transacciones."
+  },
+  "caption_hogar_queda": {
+    "en": "{amount} left",
+    "es": "Quedan {amount}"
+  },
+  "caption_hogar_te_pasaron": {
+    "en": "⚠️ You went over the household budget on {category} ({currency}).",
+    "es": "⚠️ Se pasaron del presupuesto en {category} ({currency})."
+  },
+  "caption_importar_del_ledger": {
+    "en": "Pulls expenses logged in the policy's category that aren't in this history yet. Safe to repeat.",
+    "es": "Trae los gastos registrados en la categoría de la póliza que todavía no estén en este historial. Es seguro repetirlo."
+  },
+  "caption_n_movimientos": {
+    "en": "{n} transactions",
+    "es": "{n} movimientos"
+  },
+  "caption_n_transferencias": {
+    "en": "{n} transfers",
+    "es": "{n} transferencias"
+  },
+  "caption_presupuesto_arrastre": {
+    "en": "A budget carries forward to later months until you change it. To change it from a given month (e.g. switch to euros in September), add a new one with that 'Effective from' month.",
+    "es": "El presupuesto se arrastra a los meses siguientes hasta que lo cambies. Para cambiarlo desde un mes (ej. pasar a euros en septiembre), agrega uno nuevo con esa fecha 'Vigente desde'."
+  },
+  "caption_presupuesto_hogar": {
+    "en": "The couple's full shared spend this month (not halved). BillyBot alerts you both at 80% and when you go over.",
+    "es": "Gasto compartido completo de los dos este mes (sin dividir en 50%). BillyBot avisa a ambos al llegar al 80% y al pasarse."
+  },
+  "caption_presupuesto_mes_vigente": {
+    "en": "Showing the budget in force for {month}. Shared-couple expenses count at your 50%.",
+    "es": "Mostrando el presupuesto vigente para {month}. Los gastos compartidos con pareja cuentan a tu 50%."
+  },
+  "caption_quedan_de": {
+    "en": "of {total} · spent {spent}",
+    "es": "de {total} · gastado {spent}"
+  },
+  "caption_sin_aportes": {
+    "en": "No contributions recorded yet.",
+    "es": "Sin aportes registrados todavía."
+  },
+  "caption_sin_archivadas": {
+    "en": "No archived accounts.",
+    "es": "No hay cuentas archivadas."
+  },
+  "caption_sin_deudas_archivadas": {
+    "en": "No paid-off/archived debts.",
+    "es": "No hay deudas pagadas/archivadas."
+  },
+  "caption_sin_gastos_moneda": {
+    "en": "No expenses recorded in this currency.",
+    "es": "Sin gastos registrados en esta moneda."
+  },
+  "caption_sin_movimientos_mes": {
+    "en": "No transactions recorded this month yet.",
+    "es": "Sin movimientos registrados este mes todavía."
+  },
+  "caption_sin_presupuesto_gasto": {
+    "en": "Spending without a budget ({n})",
+    "es": "Gasto sin presupuesto ({n})"
+  },
+  "caption_sin_presupuestos": {
+    "en": "No budgets yet.",
+    "es": "Sin presupuestos todavía."
+  },
+  "caption_sin_tendencia": {
+    "en": "Not enough transactions to show a trend.",
+    "es": "Sin movimientos suficientes para mostrar una tendencia."
+  },
+  "caption_sin_valor_actual": {
+    "en": "No account value recorded yet. Without it you can only see how much you've paid in, not whether the plan is on track.",
+    "es": "Todavía no has registrado el valor de la cuenta. Sin ese dato solo se puede ver cuánto has aportado, no si el plan se está cumpliendo."
+  },
+  "caption_sin_valores": {
+    "en": "No values recorded yet.",
+    "es": "Sin valores registrados todavía."
+  },
+  "caption_te_pasaste": {
+    "en": "⚠️ You went over budget on {category} ({currency}).",
+    "es": "⚠️ Te pasaste del presupuesto en {category} ({currency})."
+  },
+  "caption_valor_al": {
+    "en": "Value as of {date} ({days} days ago).",
+    "es": "Valor al {date} ({days} días)."
+  },
+  "caption_valor_desactualizado": {
+    "en": "⚠️ This value is {days} days old. Refresh it from the statement so net worth and return stay real.",
+    "es": "⚠️ Este valor tiene {days} días. Actualízalo con el extracto para que el patrimonio y la rentabilidad sean reales."
+  },
+  "chart_label_gasto": {
+    "en": "Spend ({currency})",
+    "es": "Gasto ({currency})"
+  },
+  "chart_label_mes": {
+    "en": "Month",
+    "es": "Mes"
+  },
+  "chart_label_monto": {
+    "en": "Amount ({currency})",
+    "es": "Monto ({currency})"
+  },
+  "chart_serie_aportado": {
+    "en": "Contributed (cumulative)",
+    "es": "Aportado (acumulado)"
+  },
+  "chart_serie_valor_garantizado": {
+    "en": "Plan — guaranteed minimum",
+    "es": "Plan — mínimo garantizado"
+  },
+  "chart_serie_valor_historico": {
+    "en": "Plan — historical scenario",
+    "es": "Plan — escenario histórico"
+  },
+  "chart_serie_valor_proyectado": {
+    "en": "Plan — moderate scenario",
+    "es": "Plan — escenario moderado"
+  },
+  "chart_serie_valor_real": {
+    "en": "Actual value",
+    "es": "Valor real"
+  },
+  "chart_title_poliza": {
+    "en": "Contributions and value",
+    "es": "Aportes y valor"
+  },
+  "checkbox_solo_compartido": {
+    "en": "Only shared with partner",
+    "es": "Solo compartidas con pareja"
+  },
+  "checkbox_solo_revision": {
+    "en": "Only flagged for review",
+    "es": "Solo marcadas para revisión"
+  },
+  "col_account": {
+    "en": "account",
+    "es": "cuenta"
+  },
+  "col_amount": {
+    "en": "amount",
+    "es": "monto"
+  },
+  "col_as_of": {
+    "en": "as of",
+    "es": "fecha"
+  },
+  "col_categoria": {
+    "en": "category",
+    "es": "categoría"
+  },
+  "col_currency": {
+    "en": "currency",
+    "es": "moneda"
+  },
+  "col_date": {
+    "en": "date",
+    "es": "fecha"
+  },
+  "col_from_account": {
+    "en": "from account",
+    "es": "cuenta origen"
+  },
+  "col_from_amount": {
+    "en": "amount out",
+    "es": "monto sale"
+  },
+  "col_from_currency": {
+    "en": "from currency",
+    "es": "moneda origen"
+  },
+  "col_id": {
+    "en": "id",
+    "es": "id"
+  },
+  "col_kind": {
+    "en": "kind",
+    "es": "tipo"
+  },
+  "col_labels": {
+    "en": "labels",
+    "es": "etiquetas"
+  },
+  "col_needs_review": {
+    "en": "needs review",
+    "es": "revisar"
+  },
+  "col_note": {
+    "en": "note",
+    "es": "nota"
+  },
+  "col_payee": {
+    "en": "payee",
+    "es": "beneficiario"
+  },
+  "col_payment_date": {
+    "en": "date",
+    "es": "fecha"
+  },
+  "col_payment_type": {
+    "en": "payment method",
+    "es": "medio de pago"
+  },
+  "col_source": {
+    "en": "source",
+    "es": "origen"
+  },
+  "col_subcategoria": {
+    "en": "subcategory",
+    "es": "subcategoría"
+  },
+  "col_to_account": {
+    "en": "to account",
+    "es": "cuenta destino"
+  },
+  "col_to_amount": {
+    "en": "amount in",
+    "es": "monto entra"
+  },
+  "col_to_currency": {
+    "en": "to currency",
+    "es": "moneda destino"
+  },
+  "col_total": {
+    "en": "total",
+    "es": "total"
+  },
+  "col_type": {
+    "en": "type",
+    "es": "tipo"
+  },
+  "col_value": {
+    "en": "value",
+    "es": "valor"
+  },
+  "err_aporte_duplicado": {
+    "en": "That contribution was already recorded.",
+    "es": "Ese aporte ya estaba registrado."
+  },
+  "err_falta_categoria": {
+    "en": "You need to specify a category.",
+    "es": "Debes indicar una categoría."
+  },
+  "err_fecha_vacia": {
+    "en": "You need to specify a date.",
+    "es": "Debes indicar una fecha."
+  },
+  "err_misma_cuenta": {
+    "en": "The source and destination accounts can't be the same.",
+    "es": "La cuenta origen y destino no pueden ser la misma."
+  },
+  "err_monto_mayor_cero": {
+    "en": "The amount must be greater than 0.",
+    "es": "El monto debe ser mayor a 0."
+  },
+  "err_montos_mayores_cero": {
+    "en": "The amounts must be greater than 0.",
+    "es": "Los montos deben ser mayores a 0."
+  },
+  "err_no_db": {
+    "en": "`DATABASE_URL` is missing from your `.env` file — it's the Supabase connection string. See `.env.example`.",
+    "es": "Falta `DATABASE_URL` en tu archivo `.env` — es la cadena de conexión a Supabase. Míralo en `.env.example`."
+  },
+  "err_nombre_vacio": {
+    "en": "The name can't be empty.",
+    "es": "El nombre no puede estar vacío."
+  },
+  "info_le_debe": {
+    "en": "**{owed_by}** owes **{other}** {amount}.",
+    "es": "**{owed_by}** le debe a **{other}** {amount}."
+  },
+  "info_necesitas_2_cuentas": {
+    "en": "You need at least 2 accounts to record a transfer.",
+    "es": "Necesitas al menos 2 cuentas para registrar una transferencia."
+  },
+  "info_sin_aportes_nuevos": {
+    "en": "No new contributions to import.",
+    "es": "No había aportes nuevos que importar."
+  },
+  "info_sin_cuentas": {
+    "en": "No accounts yet. Go to the Accounts page to create one.",
+    "es": "Todavía no hay cuentas. Ve a la página Cuentas para crear una."
+  },
+  "info_sin_cuentas_activas": {
+    "en": "No active accounts.",
+    "es": "No hay cuentas activas."
+  },
+  "info_sin_datos_reportes": {
+    "en": "Not enough data yet to generate reports.",
+    "es": "Todavía no hay datos suficientes para generar reportes."
+  },
+  "info_sin_deudas": {
+    "en": "No active debts recorded. Add one in the 'New debt' tab.",
+    "es": "No tienes deudas activas registradas. Agrega una en la pestaña 'Nueva deuda'."
+  },
+  "info_sin_gastos_compartidos": {
+    "en": "No shared expenses recorded yet. Go to Transactions → Add transaction and check 'Shared with partner (50/50)', or ask {partner} to text the bot.",
+    "es": "Todavía no hay gastos compartidos registrados. Ve a Transacciones → Agregar transacción y marca la casilla 'Compartido con pareja (50/50)', o pídele a {partner} que le escriba al bot."
+  },
+  "info_sin_polizas": {
+    "en": "No policies recorded. Add one in the 'New policy' tab.",
+    "es": "No hay pólizas registradas. Agrega una en la pestaña 'Nueva póliza'."
+  },
+  "info_sin_presupuesto_hogar": {
+    "en": "No household budget yet.",
+    "es": "Todavía no hay presupuesto del hogar."
+  },
+  "info_sin_presupuestos": {
+    "en": "You haven't set up any budgets yet. Add one below.",
+    "es": "Todavía no has configurado ningún presupuesto. Agrega uno abajo."
+  },
+  "info_sin_proyeccion": {
+    "en": "The projection you were pitched is missing. Ask the insurer for it and load it under 'Record value' (kind: projected) to compare plan vs. reality.",
+    "es": "Falta la proyección que te presentaron al vender la póliza. Pídesela a la aseguradora y cárgala en 'Registrar valor' (tipo: proyectado) para poder comparar plan vs. realidad."
+  },
+  "label_aportes_proyectados": {
+    "en": "Cumulative contributions the plan assumed (optional)",
+    "es": "Aportes acumulados que asumía el plan (opcional)"
+  },
+  "label_aseguradora": {
+    "en": "Insurer",
+    "es": "Aseguradora"
+  },
+  "label_ayer": {
+    "en": "Yesterday",
+    "es": "Ayer"
+  },
+  "label_beneficiario": {
+    "en": "Payee/merchant (optional)",
+    "es": "Beneficiario/comercio (opcional)"
+  },
+  "label_capital": {
+    "en": "Principal (your share)",
+    "es": "Capital (tu parte)"
+  },
+  "label_categoria": {
+    "en": "Category",
+    "es": "Categoría"
+  },
+  "label_categoria_prima": {
+    "en": "Premium category",
+    "es": "Categoría de la prima"
+  },
+  "label_compartido_pareja": {
+    "en": "Shared with partner",
+    "es": "Compartido con pareja"
+  },
+  "label_cuenta": {
+    "en": "Account",
+    "es": "Cuenta"
+  },
+  "label_desde": {
+    "en": "From",
+    "es": "Desde"
+  },
+  "label_desde_mes": {
+    "en": "from",
+    "es": "desde"
+  },
+  "label_fecha": {
+    "en": "Date",
+    "es": "Fecha"
+  },
+  "label_fecha_aporte": {
+    "en": "Contribution date",
+    "es": "Fecha del aporte"
+  },
+  "label_fecha_desde": {
+    "en": "From",
+    "es": "Desde"
+  },
+  "label_fecha_hasta": {
+    "en": "To",
+    "es": "Hasta"
+  },
+  "label_fecha_inicio": {
+    "en": "Start date",
+    "es": "Fecha de inicio"
+  },
+  "label_fecha_vencimiento": {
+    "en": "Promised payout date (optional)",
+    "es": "Fecha del pago prometido (opcional)"
+  },
+  "label_hacia": {
+    "en": "To",
+    "es": "Hacia"
+  },
+  "label_hora": {
+    "en": "Time",
+    "es": "Hora"
+  },
+  "label_hoy": {
+    "en": "Today",
+    "es": "Hoy"
+  },
+  "label_idioma": {
+    "en": "Language",
+    "es": "Idioma"
+  },
+  "label_medio_pago": {
+    "en": "Payment method",
+    "es": "Medio de pago"
+  },
+  "label_mes": {
+    "en": "Month",
+    "es": "Mes"
+  },
+  "label_moneda": {
+    "en": "Currency",
+    "es": "Moneda"
+  },
+  "label_monto": {
+    "en": "Amount",
+    "es": "Monto"
+  },
+  "label_monto_entra": {
+    "en": "Amount coming in ({currency})",
+    "es": "Monto que entra ({currency})"
+  },
+  "label_monto_sale": {
+    "en": "Amount going out ({currency})",
+    "es": "Monto que sale ({currency})"
+  },
+  "label_n_meses": {
+    "en": "{n} months",
+    "es": "{n} meses"
+  },
+  "label_n_seleccionadas": {
+    "en": "{n} selected",
+    "es": "{n} seleccionadas"
+  },
+  "label_navegacion": {
+    "en": "Main navigation",
+    "es": "Navegación principal"
+  },
+  "label_nombre_cuenta": {
+    "en": "Account name",
+    "es": "Nombre de la cuenta"
+  },
+  "label_nombre_deuda": {
+    "en": "Debt name",
+    "es": "Nombre de la deuda"
+  },
+  "label_nombre_nueva_categoria": {
+    "en": "New category name",
+    "es": "Nombre de la nueva categoría"
+  },
+  "label_nombre_poliza": {
+    "en": "Policy name",
+    "es": "Nombre de la póliza"
+  },
+  "label_nota_opcional": {
+    "en": "Note (optional)",
+    "es": "Nota (opcional)"
+  },
+  "label_nota_opcional_full": {
+    "en": "Note (optional)",
+    "es": "Nota (opcional)"
+  },
+  "label_numero_poliza": {
+    "en": "Policy number",
+    "es": "Número de póliza"
+  },
+  "label_pagado_por": {
+    "en": "Paid by",
+    "es": "Pagado por"
+  },
+  "label_pago_esperado": {
+    "en": "Promised amount (optional)",
+    "es": "Monto prometido (opcional)"
+  },
+  "label_plazo_meses": {
+    "en": "Term (months)",
+    "es": "Plazo (meses)"
+  },
+  "label_presupuesto_mensual": {
+    "en": "Monthly budget",
+    "es": "Presupuesto mensual"
+  },
+  "label_prima_mensual": {
+    "en": "Monthly premium",
+    "es": "Prima mensual"
+  },
+  "label_queda_mes": {
+    "en": "Left this month",
+    "es": "Queda este mes"
+  },
+  "label_seguro_mensual": {
+    "en": "Monthly insurance (optional)",
+    "es": "Seguro mensual (opcional)"
+  },
+  "label_tasa_mensual": {
+    "en": "Monthly rate (%)",
+    "es": "Tasa mensual (%)"
+  },
+  "label_tipo": {
+    "en": "Type",
+    "es": "Tipo"
+  },
+  "label_tipo_cuenta": {
+    "en": "Account type",
+    "es": "Tipo de cuenta"
+  },
+  "label_tipo_valor": {
+    "en": "Kind of reading",
+    "es": "Tipo de dato"
+  },
+  "label_valor": {
+    "en": "Value",
+    "es": "Valor"
+  },
+  "label_vigente_desde": {
+    "en": "Effective from (month)",
+    "es": "Vigente desde (mes)"
+  },
+  "metric_adherencia_aportes": {
+    "en": "Contributed vs. expected",
+    "es": "Aportado vs. esperado"
+  },
+  "metric_aportes": {
+    "en": "Contributions",
+    "es": "N.º de aportes"
+  },
+  "metric_capital_pagado": {
+    "en": "Principal paid",
+    "es": "Capital pagado"
+  },
+  "metric_cuota_mensual": {
+    "en": "Monthly payment",
+    "es": "Cuota mensual"
+  },
+  "metric_ganancia": {
+    "en": "Gain / loss",
+    "es": "Ganancia / pérdida"
+  },
+  "metric_gastos": {
+    "en": "Expenses",
+    "es": "Gastos"
+  },
+  "metric_ingresos": {
+    "en": "Income",
+    "es": "Ingresos"
+  },
+  "metric_meses_para_pago": {
+    "en": "Months to payout",
+    "es": "Meses para el pago"
+  },
+  "metric_meses_restantes": {
+    "en": "Months remaining",
+    "es": "Meses restantes"
+  },
+  "metric_neto": {
+    "en": "Net",
+    "es": "Neto"
+  },
+  "metric_rentabilidad_anual": {
+    "en": "Annual return",
+    "es": "Rentabilidad anual"
+  },
+  "metric_saldo_pendiente": {
+    "en": "Remaining balance",
+    "es": "Saldo pendiente"
+  },
+  "metric_total_aportado": {
+    "en": "Total contributed",
+    "es": "Total aportado"
+  },
+  "metric_total_compartido": {
+    "en": "Total shared",
+    "es": "Total compartido"
+  },
+  "metric_valor_actual": {
+    "en": "Current value",
+    "es": "Valor actual"
+  },
+  "metric_vs_plan": {
+    "en": "Value vs. plan",
+    "es": "Valor vs. plan"
+  },
+  "nav_cuentas": {
+    "en": "Accounts",
+    "es": "Cuentas"
+  },
+  "nav_deudas": {
+    "en": "Debts",
+    "es": "Deudas"
+  },
+  "nav_gastos_hogar": {
+    "en": "Household",
+    "es": "Gastos Hogar"
+  },
+  "nav_hogar": {
+    "en": "Household",
+    "es": "Hogar"
+  },
+  "nav_inversiones": {
+    "en": "Investments",
+    "es": "Inversiones"
+  },
+  "nav_mas": {
+    "en": "More",
+    "es": "Más"
+  },
+  "nav_movimientos": {
+    "en": "Activity",
+    "es": "Movimientos"
+  },
+  "nav_presupuestos": {
+    "en": "Budgets",
+    "es": "Presupuestos"
+  },
+  "nav_reportes": {
+    "en": "Reports",
+    "es": "Reportes"
+  },
+  "nav_resumen": {
+    "en": "Summary",
+    "es": "Resumen"
+  },
+  "nav_transacciones": {
+    "en": "Transactions",
+    "es": "Transacciones"
+  },
+  "opt_compartido_no": {
+    "en": "Not shared",
+    "es": "No compartido"
+  },
+  "opt_compartido_pendiente": {
+    "en": "Yes, pending split (50/50 in Household Expenses)",
+    "es": "Sí, pendiente de dividir (50/50 en Gastos Hogar)"
+  },
+  "opt_compartido_saldado": {
+    "en": "Yes, but we already settled it directly",
+    "es": "Sí, pero ya lo saldamos directamente"
+  },
+  "opt_gasto": {
+    "en": "Expense",
+    "es": "Gasto"
+  },
+  "opt_ingreso": {
+    "en": "Income",
+    "es": "Ingreso"
+  },
+  "opt_nueva_categoria": {
+    "en": "+ New category",
+    "es": "+ Nueva categoría"
+  },
+  "opt_todas": {
+    "en": "All",
+    "es": "Todas"
+  },
+  "opt_todos": {
+    "en": "All",
+    "es": "Todos"
+  },
+  "opt_valor_actual": {
+    "en": "Actual value (from statement)",
+    "es": "Valor real (del extracto)"
+  },
+  "opt_valor_garantizado": {
+    "en": "Projected — guaranteed minimum",
+    "es": "Proyectado — mínimo garantizado"
+  },
+  "opt_valor_historico": {
+    "en": "Projected — historical scenario",
+    "es": "Proyectado — escenario histórico"
+  },
+  "opt_valor_proyectado": {
+    "en": "Projected value (from the plan)",
+    "es": "Valor proyectado (del plan)"
+  },
+  "page_title_cuentas": {
+    "en": "Accounts",
+    "es": "Cuentas"
+  },
+  "page_title_deudas": {
+    "en": "Debts",
+    "es": "Deudas"
+  },
+  "page_title_gastos_hogar": {
+    "en": "Household expenses",
+    "es": "Gastos del hogar"
+  },
+  "page_title_inversiones": {
+    "en": "Investments",
+    "es": "Inversiones"
+  },
+  "page_title_presupuestos": {
+    "en": "Budgets",
+    "es": "Presupuestos"
+  },
+  "page_title_reportes": {
+    "en": "Reports",
+    "es": "Reportes"
+  },
+  "page_title_resumen": {
+    "en": "My Budget",
+    "es": "Mi Presupuesto"
+  },
+  "page_title_transacciones": {
+    "en": "Transactions",
+    "es": "Transacciones"
+  },
+  "pay_cash": {
+    "en": "Cash",
+    "es": "Efectivo"
+  },
+  "pay_credit_card": {
+    "en": "Credit card",
+    "es": "Tarjeta de crédito"
+  },
+  "pay_transfer": {
+    "en": "Transfer",
+    "es": "Transferencia"
+  },
+  "progress_hacia_vencimiento": {
+    "en": "{pct:.1f}% of the term elapsed",
+    "es": "{pct:.1f}% del plazo recorrido"
+  },
+  "progress_pagado": {
+    "en": "{pct:.1f}% of principal paid",
+    "es": "{pct:.1f}% del capital pagado"
+  },
+  "subheader_configurar_presupuestos": {
+    "en": "Set up budgets",
+    "es": "Configurar presupuestos"
+  },
+  "subheader_este_mes": {
+    "en": "This month",
+    "es": "Este mes"
+  },
+  "subheader_gasto_por_categoria": {
+    "en": "Spend by category ({currency})",
+    "es": "Gasto por categoría ({currency})"
+  },
+  "subheader_historial_aportes": {
+    "en": "Contribution history",
+    "es": "Historial de aportes"
+  },
+  "subheader_ingresos_vs_gastos": {
+    "en": "Income vs. expenses by month ({currency})",
+    "es": "Ingresos vs. gastos por mes ({currency})"
+  },
+  "subheader_patrimonio_total": {
+    "en": "Total net worth",
+    "es": "Patrimonio total"
+  },
+  "subheader_polizas_inversion": {
+    "en": "🛡️ Investment policies",
+    "es": "🛡️ Pólizas de inversión"
+  },
+  "subheader_presupuesto_hogar": {
+    "en": "Household budget",
+    "es": "Presupuesto del hogar"
+  },
+  "subheader_presupuestos_configurados": {
+    "en": "Configured budgets",
+    "es": "Presupuestos configurados"
+  },
+  "subheader_real_vs_presupuesto": {
+    "en": "This month: actual vs. budget",
+    "es": "Este mes: real vs. presupuesto"
+  },
+  "subheader_saldos": {
+    "en": "Balances by account",
+    "es": "Saldos por cuenta"
+  },
+  "subheader_ultimas_tx": {
+    "en": "Latest transactions",
+    "es": "Últimas transacciones"
+  },
+  "subheader_valores_cargados": {
+    "en": "Recorded values",
+    "es": "Valores cargados"
+  },
+  "success_aporte_guardado": {
+    "en": "Contribution saved.",
+    "es": "Aporte guardado."
+  },
+  "success_aportes_importados": {
+    "en": "{n} contribution(s) imported.",
+    "es": "{n} aporte(s) importado(s)."
+  },
+  "success_cuenta_creada": {
+    "en": "Account '{name}' created.",
+    "es": "Cuenta '{name}' creada."
+  },
+  "success_cuentas_iguales": {
+    "en": "Even — nobody owes anybody.",
+    "es": "Cuentas iguales — nadie le debe a nadie."
+  },
+  "success_deuda_guardada": {
+    "en": "Debt saved.",
+    "es": "Deuda guardada."
+  },
+  "success_poliza_guardada": {
+    "en": "Policy saved.",
+    "es": "Póliza guardada."
+  },
+  "success_presupuesto_guardado": {
+    "en": "Budget saved.",
+    "es": "Presupuesto guardado."
+  },
+  "success_transferencia_guardada": {
+    "en": "Transfer saved.",
+    "es": "Transferencia guardada."
+  },
+  "success_tx_guardada": {
+    "en": "Transaction saved.",
+    "es": "Transacción guardada."
+  },
+  "success_valor_guardado": {
+    "en": "Value saved.",
+    "es": "Valor guardado."
+  },
+  "tab_activas": {
+    "en": "Active",
+    "es": "Activas"
+  },
+  "tab_agregar_transferencia": {
+    "en": "Add transfer",
+    "es": "Agregar transferencia"
+  },
+  "tab_agregar_tx": {
+    "en": "Add transaction",
+    "es": "Agregar transacción"
+  },
+  "tab_aportes_poliza": {
+    "en": "Contributions",
+    "es": "Aportes"
+  },
+  "tab_archivadas": {
+    "en": "Archived",
+    "es": "Archivadas"
+  },
+  "tab_estado_poliza": {
+    "en": "Status",
+    "es": "Estado"
+  },
+  "tab_movimientos": {
+    "en": "Ledger",
+    "es": "Movimientos"
+  },
+  "tab_nueva_cuenta": {
+    "en": "New account",
+    "es": "Nueva cuenta"
+  },
+  "tab_nueva_deuda": {
+    "en": "New debt",
+    "es": "Nueva deuda"
+  },
+  "tab_nueva_poliza": {
+    "en": "New policy",
+    "es": "Nueva póliza"
+  },
+  "tab_presupuesto_configurar": {
+    "en": "Set up",
+    "es": "Configurar"
+  },
+  "tab_presupuesto_hogar": {
+    "en": "Household",
+    "es": "Hogar"
+  },
+  "tab_presupuesto_personal": {
+    "en": "Personal",
+    "es": "Personal"
+  },
+  "tab_transferencias": {
+    "en": "Transfers",
+    "es": "Transferencias"
+  },
+  "tab_valores_poliza": {
+    "en": "Record value",
+    "es": "Registrar valor"
+  },
+  "title_cuentas": {
+    "en": "🏦 Accounts",
+    "es": "🏦 Cuentas"
+  },
+  "title_deudas": {
+    "en": "🏛️ Debts",
+    "es": "🏛️ Deudas"
+  },
+  "title_gastos_hogar": {
+    "en": "🏠 Household expenses",
+    "es": "🏠 Gastos del hogar"
+  },
+  "title_inversiones": {
+    "en": "📈 Investment policies",
+    "es": "📈 Pólizas de inversión"
+  },
+  "title_presupuestos": {
+    "en": "🎯 Budgets",
+    "es": "🎯 Presupuestos"
+  },
+  "title_reportes": {
+    "en": "📊 Reports",
+    "es": "📊 Reportes"
+  },
+  "title_resumen": {
+    "en": "💰 Summary",
+    "es": "💰 Resumen"
+  },
+  "title_transacciones": {
+    "en": "🧾 Transactions",
+    "es": "🧾 Transacciones"
+  },
+  "val_expense": {
+    "en": "expense",
+    "es": "gasto"
+  },
+  "val_income": {
+    "en": "income",
+    "es": "ingreso"
+  }
+}

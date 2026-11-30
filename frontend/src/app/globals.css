@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Deliberately light-only for now — no dark mode support designed yet.
+   Background/text color live on <body> via Tailwind classes in layout.tsx
+   instead of a plain CSS rule here: Tailwind v4 utilities are emitted inside
+   @layer, and an unlayered rule targeting the same element always wins over
+   a layered one regardless of specificity, so a plain `body { background }`
+   here would silently override every Tailwind background/text utility class
+   applied to <body>. */
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* --- Design system base (UX revamp, phase 1) ------------------------------
+   One small set of rules instead of per-component sizing. Type: nothing under
+   13px, and the 14px body text becomes 15px. Radius: one family (8px, plus
+   pills), so rounded-md and rounded-lg now match. Tokens live in @theme, so
+   every existing utility picks them up with no component edits. */
+@theme {
+  --text-xs: 0.8125rem; /* 13px: labels, captions, dates */
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem; /* 15px: body and list text */
+  --text-sm--line-height: 1.375rem;
+  --radius-md: 0.5rem;
+}
+
+/* Form controls and tap targets. These rules are deliberately NOT inside a
+   layer, so they beat per-component utilities such as text-sm or py-1 (see the
+   note at the top of this file). 16px stops iOS Safari zooming in on focus,
+   and 44px is the minimum comfortable touch size. */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font-size: 1rem;
+  min-height: 2.75rem;
+}
+button,
+[role="tab"] {
+  min-height: 2.75rem;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}

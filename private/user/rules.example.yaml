@@ -1,0 +1,56 @@
+# Per-account and per-category rules. Copy this file to `rules.yaml` (same
+# folder, gitignored), fill it in with YOUR account and category names, then
+# load it into the database:
+#
+#   python scripts/seed_rules.py --dry-run
+#   python scripts/seed_rules.py
+#
+# The database (not this file) is what the API and the Telegram bot read.
+# Every key is optional; an account or category you don't list keeps whatever
+# it has (nothing, on a fresh database). Re-running is safe.
+
+accounts:
+  # 4x1000 (Colombian GMF tax): give accounts at the same bank the same group.
+  # Transfers out of a COP account with a group get the tax added automatically
+  # once the monthly exempt cap is passed. Transfers within one group are exempt.
+  "Bank X - Savings":
+    gmf_group: bank-x
+    # Short names you use in chat for this account; the bot maps them without asking.
+    aliases: ["Bank X"]
+    name_en: "Bank X - Savings"
+  "Bank X - Pocket":
+    gmf_group: bank-x
+
+  # An account that pools other people's money for an event you organize.
+  # Its expenses stay out of personal-spend analysis, and the bot treats your
+  # contribution to it as a transfer.
+  "Trip 2026":
+    event_account: true
+
+  # Names the bank's notification emails use for this account.
+  "Bank Y Credit Card":
+    notification_aliases: ["Visa Gold"]
+    # English name shown when the app is in English (the stored name is yours).
+    name_en: "Bank Y Credit Card"
+
+categories:
+  # Top-level categories that are not personal spend or income. A fresh
+  # database seeded with scripts/seed_categories.py already flags the standard
+  # ones (Income, Savings & Investments, Business, ...). Add your own here.
+  "My Side Business":
+    exclude_from_personal_spend: true
+    # Spanish name, for categories translations.py doesn't know.
+    name_es: "Mi negocio"
+
+  # Extra guidance for the Telegram bot on when to use a category.
+  "Life insurance":
+    agent_hint: >
+      The monthly premium of the savings-type life insurance always goes here,
+      never to "Loans given & repaid". Small card-insurance charges of a few
+      thousand pesos go to "Bank & card fees" instead.
+
+# Standard category names you renamed, so scripts/seed_categories.py doesn't add
+# them back next to yours when re-run (a skipped top-level also skips its
+# subcategories).
+seed_categories_skip:
+  - "Business"

@@ -1,0 +1,35 @@
+# Financial data — never commit, stays local only. Whole folder blocked
+# (not just *.db/*.csv) so nothing new slips through, e.g. .bak files,
+# bank statement PDFs in subfolders.
+data/*
+
+# --- Per-person private data (private/user/) ---
+# Real financial figures (personal-decisions, skill outputs, Excel backups,
+# and later the SQLite db + Supabase keys) stay local. Only the empty
+# scaffolding — READMEs, .env.example, .gitkeep — is tracked, so the repo
+# doubles as a shareable template. A new user fills private/user/ with their
+# own data, which stays ignored.
+private/**
+!private/**/
+!private/**/README.md
+!private/**/.gitkeep
+!private/user/.env.example
+!private/user/household.example.yaml
+!private/user/rules.example.yaml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Bot secrets (Telegram token, Anthropic API key, chat_id) — never commit
+.env
+
+# macOS
+.DS_Store
+
+# Office/Excel lock files (created while a .xlsx is open, e.g. templates/)
+~$*.xlsx

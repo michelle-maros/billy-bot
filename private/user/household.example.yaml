@@ -1,0 +1,40 @@
+# Shared / couple expenses — configuration. Copy this file to `household.yaml`
+# (same folder, gitignored), fill it in, then load it into the database with:
+#
+#   .venv/bin/python scripts/seed_household.py --dry-run
+#   .venv/bin/python scripts/seed_household.py
+#
+# The database (not this file) is what the bot, the API and the report script
+# read at runtime — this file is just the editable source you seed from, and
+# seeding again is safe (it never duplicates).
+#
+# Skip all of this if you don't split expenses with anyone: nothing here is
+# needed for the rest of the app.
+
+# Names printed in reports (e.g. "Alex le debe 41,53 € a Sam").
+owner_name: "Alex"
+partner_name: "Sam"
+
+# Currency the report is written in by default, and the report language (es or en).
+base_currency: "EUR"
+language: "en"
+
+# The partner's *virtual* ledger account per currency. These are not real bank
+# accounts: they only ever hold expense rows, so the household balance can be
+# computed. Create each one first (Cuentas page, or db.queries.add_account) with
+# the same name and currency, and keep it out of net worth (it's excluded
+# automatically once listed here).
+ledger_accounts:
+  EUR: "Sam - Household Expenses EUR"
+  # COP: "Sam - Household Expenses"
+
+# Settlement history, optional. The running balance only counts shared expenses
+# dated on or after the latest `resume_from` of each currency (normally the day
+# after you paid). No entry for a currency = count everything from the start.
+settlements: []
+#  - currency: EUR
+#    resume_from: "2026-01-15"      # YYYY-MM-DD
+#    amount: 120.50
+#    paid_by: "Alex"
+#    paid_to: "Sam"
+#    note: "January rent split"
