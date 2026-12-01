@@ -58,9 +58,19 @@ that save the person work, saying why and asking permission:
 - No connector: give click by click instructions with the exact page names, and
   keep each instruction to one screen of text.
 
+## See it working early
+
+Right after the categories step, offer the demo: it shows the real screens with
+invented data, so the person understands what they are building before the
+online part. Run `cd frontend && npm install && npm run dev:demo` (the first run
+takes a minute), then tell them to open `http://localhost:3000` and describe what
+they see. It does not use their database or any login. The demo only works with
+`npm run dev:demo`, not in a production build.
+
 ## The steps
 
-Follow the README order. Skip optional ones the person said no to.
+Follow the README order. Skip optional ones the person said no to. The `.env`
+file lives at the repo root, next to `README.md`, not inside `private/user/`.
 
 1. **Python environment.** Create the virtual environment and install
    `requirements.txt`. Explain: a private toolbox just for this project.
@@ -75,20 +85,31 @@ Follow the README order. Skip optional ones the person said no to.
    would add, then run it with `--skip-optional` unless they run a side business.
 6. **Accounts.** Ask which accounts they have (bank, cash, cards, investments),
    their currency and type (`cash`, `credit_card`, `investment`). Credit cards
-   start at zero and go negative as they spend. Offer to create them for them,
-   or to fill the Excel template. Explain that every account has one currency.
+   start at zero and go negative as they spend. Explain that every account has
+   one currency. Create them yourself, one command each:
+   `python scripts/add_account.py --name "Main savings" --currency EUR` (add
+   `--type credit_card` or `--type investment` when it applies). Use the Excel
+   template instead only if they also have a history to import.
 7. **Rules (optional).** Write `private/user/rules.yaml` from their answers
    (short names for accounts, English names, event accounts). Show it, run
    `seed_rules.py --dry-run`, then apply.
-8. **Shared expenses (optional).** Create the partner's virtual account, write
-   `private/user/household.yaml`, dry-run, apply.
+8. **Shared expenses (optional).** Explain that the partner's account is not a
+   real bank account: it only exists to compute who owes whom. Create one per
+   currency with `python scripts/add_account.py --name "Sam - Household
+   Expenses EUR" --currency EUR`, write `private/user/household.yaml`, dry-run,
+   apply.
 9. **History (optional).** Excel template: copy, help them fill it, `--dry-run`,
    then `--commit`. Or start empty.
-10. **Deploy the API, then the frontend, then log in.** Supabase Auth, sign-ups
-    off, their user created, `ALLOWED_USER_EMAILS` set. Check `/api/health`.
+10. **Put it online.** Open `docs/deploy.md` and walk them through it one
+    numbered step at a time, in order (own GitHub copy, Supabase, Railway,
+    Vercel). Ask for the address they get after each service and use it in the
+    next one. Check the API at `<api-address>/health` and the website at
+    `<site>/api/health`, both must show `{"ok":true}`. If you have a browser
+    tool, offer to open the pages with them.
 11. **Telegram bot (optional).** Follow `docs/telegram-bot.md`. Warn that it
     replies in Spanish and offer to adapt the prompt to their language.
-12. **Tour.** Record their first real transaction together, open the dashboard,
+12. **Tour.** Record their first real transaction together (through
+    `db.queries.add_transaction` or the dashboard once it is online), open the dashboard,
     and introduce the skills (`budget-architect` first: it builds budgets from
     their real history once they have a month of data).
 
@@ -121,7 +142,10 @@ say what you changed.
 
 - Connection error to `db.<ref>.supabase.co`: that host does not work on many
   networks, use the pooler host (`aws-*.pooler.supabase.com`).
-- `401` from the API before login is set up: expected, not a bug.
+- `401` from the API before login is set up: expected, not a bug. The health
+  check is `/health` on the API itself and `/api/health` through the website.
+- A `payment_type` or `type` error: explain the allowed values in plain words
+  (`cash`, `credit_card`, `transfer` and `expense`, `income`) and fix the call.
 - `seed_rules.py` or `seed_household.py` says an account does not exist: create
   the accounts first (step 6).
 - `payment_type` must be `cash`, `credit_card` or `transfer`.

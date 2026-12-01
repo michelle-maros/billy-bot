@@ -135,6 +135,11 @@ Ask these questions in one short batch, in their language, before running anythi
 6. Do they already have a Supabase project, and where will the API and the
    frontend run?
 
+Useful commands: `python scripts/add_account.py` creates an account (also the
+partner's virtual account), `python scripts/setup_check.py` shows what is done,
+`docs/deploy.md` is the click-by-click guide for going online. The `.env` file is
+at the repo root.
+
 Rules: never ask them to paste secrets (database password, API keys, tokens) in
 the chat. Tell them which variable to fill in `.env` themselves. Follow the
 README order, run each seed with `--dry-run` first, and summarise what changed

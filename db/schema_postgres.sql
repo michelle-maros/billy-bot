@@ -234,7 +234,7 @@ CREATE TABLE IF NOT EXISTS pending_confirmation_batches (
 );
 
 -- Short-term memory for the Telegram bot: the last few text exchanges per chat,
--- so a short answer ("Weed", "con la Nu") is read together with the question
+-- so a short answer ("Groceries", "with card X") is read together with the question
 -- the bot just asked instead of as a new, incomplete message. Only plain text
 -- turns are kept (no tool calls), only recent ones are read, and rows older than
 -- two days are pruned on every write.

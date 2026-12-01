@@ -8,10 +8,13 @@ docs/telegram-bot.md.
 Note the in-process bot (api/telegram_webhook.py) calls api/main.py's endpoint
 functions directly rather than over HTTP, so these dependencies only gate
 genuine external HTTP callers."""
+import logging
 import os
 
 import jwt
 from fastapi import Header, HTTPException
+
+log = logging.getLogger(__name__)
 
 BOT_API_KEY = os.environ.get("BOT_API_KEY") or None
 
@@ -53,7 +56,10 @@ def _check_allowed_user(claims: dict) -> dict:
 
 def require_api_key(x_api_key: str = Header(default=None)) -> None:
     if not BOT_API_KEY:
-        raise HTTPException(status_code=500, detail="BOT_API_KEY is not configured on the server")
+        # Answer like any wrong key: a 500 here told unauthenticated callers
+        # which secret the server is missing. The owner sees the cause in the log.
+        log.warning("BOT_API_KEY is not configured: rejecting an API-key request")
+        raise HTTPException(status_code=401, detail="Missing or invalid API key")
     if x_api_key != BOT_API_KEY:
         raise HTTPException(status_code=401, detail="Missing or invalid API key")
 

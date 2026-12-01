@@ -64,12 +64,20 @@ time which stages are done.
    ```
 
    The schema script is idempotent. `seed_categories.py` creates the two-level
-   taxonomy (108 categories, 102 with `--skip-optional`, which leaves out the
+   taxonomy (106 categories, 100 with `--skip-optional`, which leaves out the
    side-business block). Transactions need a category, so seed first. Use
    `--dry-run` to preview.
 
-4. **Accounts.** Create them in the app (Cuentas page), or fill in the Excel
-   template below, which creates them for you. Do this before step 5.
+4. **Accounts.** One command each, before step 5:
+
+   ```bash
+   python scripts/add_account.py --name "Main savings" --currency EUR
+   python scripts/add_account.py --name "Visa" --currency USD --type credit_card
+   ```
+
+   `--type` is `cash` (default), `credit_card` or `investment`. After the app is
+   online you can also use the Cuentas page. The Excel template in step 7 creates
+   accounts too.
 
 5. **Optional rules** (4x1000 bank groups, event accounts, notification aliases,
    chat short names, English account names). The accounts must exist first.
@@ -81,7 +89,9 @@ time which stages are done.
    ```
 
 6. **Optional: partner or flatmate sharing.** Create the partner's virtual account
-   (one per currency), then:
+   (one per currency, it is not a real bank account) with
+   `python scripts/add_account.py --name "Sam - Household Expenses EUR" --currency EUR`,
+   then:
 
    ```bash
    cp private/user/household.example.yaml private/user/household.yaml   # edit it
@@ -106,16 +116,16 @@ time which stages are done.
    If you change the taxonomy in `scripts/seed_categories.py`, regenerate the
    template with `python scripts/generate_excel_template.py`.
 
-8. **Deploy the API first, then the frontend.**
-   - API: any host that runs `uvicorn api.main:app` (the `Procfile` is for
-     Railway). Set the variables from `.env.example`. At minimum `DATABASE_URL`,
-     `SUPABASE_URL` and `ALLOWED_USER_EMAILS`.
-   - Frontend: see [`frontend/README.md`](frontend/README.md). It needs
-     `API_PROXY_TARGET`, the URL of the API you just deployed, and the Supabase
-     Auth variables.
-   - Set up Supabase Auth (email and password, sign-ups off, your user created).
+8. **Put it online.** Follow [`docs/deploy.md`](docs/deploy.md): Supabase (database
+   and login), the API on Railway, the website on Vercel. Check the API at
+   `<api-address>/health` and the website at `<site>/api/health`.
 
 9. **Optional: Telegram bot.** See [`docs/telegram-bot.md`](docs/telegram-bot.md).
+
+## Try the screens first
+
+`cd frontend && npm install && npm run dev:demo`, then open `http://localhost:3000`.
+It shows the app with invented data, no database or login needed.
 
 ## Pages
 

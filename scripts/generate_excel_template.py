@@ -18,8 +18,8 @@ into what was supposed to be a generic template.
 `--skip-optional` alone isn't a generic-enough cut, though — it only drops
 what's *identifiably* one person's (a named business, a named insurance
 policy), not categories that are still broadly-shaped but happen to
-enumerate one person's specific hobbies (seven individual sports, "Candies"
-as a travel subcategory, Nails/Makeup/Spa as separate lines, splitting trip
+enumerate one person's specific hobbies (seven individual sports,
+Nails/Makeup/Spa as separate lines, splitting trip
 costs with friends). `GENERIC_SUBCATEGORY_ALLOWLIST` below is a second,
 hand-curated filter on top of `--skip-optional` for exactly that — see its
 own comment.
@@ -39,6 +39,7 @@ delete the example rows, then run `import_excel_template.py` against your
 copy.
 """
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -59,7 +60,7 @@ OUT_PATH = REPO_ROOT / "templates" / "budget-template.xlsx"
 # named insurance policy). It doesn't touch categories that are still
 # generally-shaped but happen to reflect one person's specific hobbies and
 # situations (seven individual sports, Nails/Makeup/Spa as separate lines,
-# "Candies" as a travel subcategory, splitting trip costs with friends) —
+# splitting trip costs with friends) —
 # fine for the taxonomy that actually seeds a database (comprehensive is
 # the right call there, per that file's own comment: "an unused category
 # costs nothing, a missing one costs a re-categorise"), wrong for a
@@ -171,8 +172,8 @@ def build_instructions_sheet(wb: Workbook):
         ("5. Category: pick from the dropdown — these are the system's generic", False),
         ("   categories (in English; the app translates them when displaying", False),
         ("   them, so typing them in English here is correct, not an", False),
-        ("   error). If you don't see the one you need, add it to TAXONOMY in", False),
-        ("   scripts/seed_categories.py first.", False),
+        ("   error). If you don't see the one you need, ask Claude to create", False),
+        ("   it for you: it has to exist in the database before you use it.", False),
         ("6. Amounts are always positive — the sign comes from the", False),
         ("   'type' column (income/expense), not from the number.", False),
         ("7. Don't invent new accounts or categories by typing them where there", False),
@@ -287,6 +288,9 @@ def main():
     category_names = category_display_names()
 
     wb = Workbook()
+    # Fixed timestamps: otherwise every regeneration changes the file's bytes
+    # and shows up as a modified binary even when nothing real changed.
+    wb.properties.created = wb.properties.modified = datetime(2026, 1, 1)
     build_instructions_sheet(wb)
     build_accounts_sheet(wb)
     build_transactions_sheet(wb, category_names)

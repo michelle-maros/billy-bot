@@ -334,7 +334,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
 # English category/subcategory name -> Spanish. Categories are stored in
 # English (see CLAUDE.md); this is a display-only translation, never
 # written back to the database. Generated from the full taxonomy in
-# scripts/legacy/migrate_categories.py plus the Meals/Candies subcategories added
+# scripts/legacy/migrate_categories.py plus the Meals subcategory added
 # under Travel afterward.
 CATEGORY_ES: dict[str, str] = {
     # Top-level
@@ -411,7 +411,6 @@ CATEGORY_ES: dict[str, str] = {
     "Nightlife & parties": "Rumba y fiestas",
     "Music & festivals": "Música y festivales",
     "Hobbies & games": "Hobbies y juegos",
-    "Weed": "Weed",
     "Art & creative classes": "Arte y clases creativas",
     "Books & media": "Libros y medios",
     # Travel
@@ -419,7 +418,6 @@ CATEGORY_ES: dict[str, str] = {
     "Lodging": "Alojamiento",
     "Tours & activities": "Tours y actividades",
     "Meals": "Comidas",
-    "Candies": "Dulces",
     "Entertainment": "Entretenimiento",
     # Subscriptions & Software
     "Apps & streaming": "Apps y streaming",

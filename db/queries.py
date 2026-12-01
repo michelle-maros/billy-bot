@@ -397,9 +397,21 @@ def build_domain_context(accounts_df, categories_df=None) -> str:
                 domain_rules.append(f'- Category "{c["name"]}": {hint.strip()}')
 
     return ("\n\nSpecial domain rules:\n" + "\n".join(domain_rules)) if domain_rules else ""
+TRANSACTION_TYPES = ("expense", "income")
+PAYMENT_TYPES = ("cash", "credit_card", "transfer")
+
+
+def _check_choice(field, value, allowed):
+    """A readable error instead of the database's CHECK violation dump."""
+    if value not in allowed:
+        raise ValueError(f"{field} must be one of: {', '.join(allowed)} (got {value!r})")
+
+
 def add_transaction(conn, account_id, category_id, type_, payment_type, amount, date, note=None, payee=None, labels=None, source="manual"):
     """Returns the new row's id. Existing call sites all ignore the return
     value, so adding it here is additive, not a contract change for them."""
+    _check_choice("type", type_, TRANSACTION_TYPES)
+    _check_choice("payment_type", payment_type, PAYMENT_TYPES)
     cur = conn.execute(
         """INSERT INTO transactions
            (account_id, category_id, type, payment_type, amount, date, note, payee, labels, source, needs_review)
@@ -433,6 +445,10 @@ def update_transaction(conn, transaction_id, **fields):
         raise ValueError(f"Campos desconocidos en update_transaction: {sorted(unknown)}")
     if not fields:
         return
+    if "type" in fields:
+        _check_choice("type", fields["type"], TRANSACTION_TYPES)
+    if "payment_type" in fields:
+        _check_choice("payment_type", fields["payment_type"], PAYMENT_TYPES)
     assignments = ", ".join(f"{name} = %s" for name in fields)
     conn.execute(
         f"UPDATE transactions SET {assignments} WHERE id = %s",
@@ -1047,7 +1063,7 @@ def pending_confirmation_lock(conn, chat_id):
     """Serializes all read-modify-write access to one chat's pending
     confirmation batch for the duration of the block, via a Postgres
     advisory lock scoped to a transaction (auto-released on exit even on
-    error). n8n's BillyBot Agent fires stage_transaction/stage_transfer/
+    error). The bot agent fires stage_transaction/stage_transfer/
     correct_pending as several parallel tool calls within a single turn;
     each one used to read the batch, append/edit in Python, and overwrite
     the whole row, so concurrent calls clobbered each other and silently

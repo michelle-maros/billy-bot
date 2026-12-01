@@ -105,13 +105,11 @@ TAXONOMY = {
         "Art & creative classes": "want",
         "Books & media": "want",
         "Hobbies & games": "want",
-        "Weed": "want",
         "Movies & culture": "want",
         "Music & festivals": "want",
         "Nightlife & parties": "want",
     },
     "Travel": {
-        "Candies": "want",
         "Entertainment": "want",
         "Flights": "want",
         "Lodging": "want",

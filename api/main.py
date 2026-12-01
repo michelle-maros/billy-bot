@@ -1,8 +1,7 @@
-"""Guarded HTTP API for the n8n BillyBot agent. Every write goes through
+"""Guarded HTTP API for the bot and the frontend. Every write goes through
 db/queries.py so the currency/transfer/budget/label invariants encoded there
-keep being enforced — n8n never gets a live Postgres credential, only this
-shared-secret-gated surface. See docs/telegram-bot.md and
-.claude/plans/ for the migration context.
+keep being enforced. External callers get only this shared-secret or
+JWT-gated surface, never a database credential.
 
 The movement/summary/confirm logic here was ported from the retired Railway
 worker (bot/telegram_bot.py, deleted 2026-07-26 — see git history) so the

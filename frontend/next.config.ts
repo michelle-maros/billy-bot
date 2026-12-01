@@ -3,9 +3,7 @@ import type { NextConfig } from "next";
 // Proxies /api/* to the live Railway API instead of adding CORS to it.
 // Every call the browser makes goes to this same origin, so the FastAPI
 // backend (api/main.py, deployed unchanged on Railway) never needs a
-// CORSMiddleware. Works identically in `next dev` and on Vercel — see
-// docs/roadmap-mobile-web-migration.md's Phase 4 section for why this
-// deliberately diverges from the template's Vercel-serverless-API default.
+// CORSMiddleware. Works identically in `next dev` and on Vercel.
 //
 // Never create a real route under src/app/api/* — Next resolves filesystem
 // routes before array-style rewrites, so a real route there would silently
