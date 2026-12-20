@@ -297,7 +297,7 @@ def main():
             )
 
         print(
-            f"\nImported: {len(account_rows)} accounts, {len(tx_rows)} transactions, "
+            f"\nImported: {len(new_accounts)} new accounts ({len(account_rows)} in the sheet), {len(tx_rows)} transactions, "
             f"{len(transfer_rows)} transfers."
         )
     finally:

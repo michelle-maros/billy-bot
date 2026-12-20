@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 // The language preference is kept in the browser's localStorage.
 export type Lang = "es" | "en";
-const DEFAULT_LANG: Lang = "es";
+const DEFAULT_LANG: Lang = "en";
 const STORAGE_KEY = "lang";
 
 const LangContext = createContext<{ lang: Lang; setLang: (lang: Lang) => void }>({

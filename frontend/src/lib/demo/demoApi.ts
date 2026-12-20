@@ -23,7 +23,8 @@ import type {
 const now = new Date();
 const pad = (n: number) => String(n).padStart(2, "0");
 const MONTH = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
-const day = (d: number) => `${MONTH}-${pad(Math.min(d, 28))}T12:00:00.000Z`;
+// Never later than today, so the demo shows no future-dated transactions.
+const day = (d: number) => `${MONTH}-${pad(Math.min(d, 28, now.getDate()))}T12:00:00.000Z`;
 const monthsAgo = (n: number) => {
   const d = new Date(now.getFullYear(), now.getMonth() - n, 1);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;

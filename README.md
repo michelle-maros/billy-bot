@@ -1,5 +1,9 @@
 # Personal Budget Manager
 
+**Quick start.** To see it: `cd frontend && npm install && npm run dev:demo`, then open
+`http://localhost:3000`. To set it up for real: open this folder in Claude Code and
+say "help me set this up".
+
 A self-hosted personal-finance system: multi-currency accounts, transfers,
 per-category budgets, debts, investment policies, expenses shared with a
 partner, and optional credit-card email reconciliation. Three clients share

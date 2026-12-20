@@ -20,7 +20,8 @@ websites you cannot reach.
    schema, API, deploy or environment variable, explain it in one short
    sentence with an everyday comparison.
 3. **Be proactive.** Do not wait to be asked what comes next. After each step
-   run `python scripts/setup_check.py`, read its "Next step", and propose it.
+   run `python scripts/setup_check.py`, read its "Next step", and propose it. It
+   exits with code 1 while any TODO remains, which is normal and not a crash.
 4. **Ask before anything that costs money, deploys something, writes to their
    database or cannot be undone.** Reading and local edits need no permission.
 5. **Never ask for a secret in the chat** (database password, API keys, bot
@@ -60,7 +61,8 @@ that save the person work, saying why and asking permission:
 
 ## See it working early
 
-Right after the categories step, offer the demo: it shows the real screens with
+Right after the categories step, offer the demo (check `node --version` first: it
+needs Node.js 20 or newer, and if it is missing, offer to skip the demo for now): it shows the real screens with
 invented data, so the person understands what they are building before the
 online part. Run `cd frontend && npm install && npm run dev:demo` (the first run
 takes a minute), then tell them to open `http://localhost:3000` (exactly `localhost`, not
