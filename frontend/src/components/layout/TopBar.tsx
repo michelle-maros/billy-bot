@@ -10,7 +10,7 @@ export function TopBar() {
   const { signOut, session } = useAuth();
   const pathname = usePathname();
   const titleKey = titleKeyFor(pathname);
-  const title = titleKey ? t(titleKey) : "Mi Presupuesto";
+  const title = titleKey ? t(titleKey) : t("app_titulo");
 
   return (
     <header className="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-2">
@@ -25,7 +25,7 @@ export function TopBar() {
         </button>
         {session && (
           <button type="button" onClick={() => signOut()} className="px-2 text-xs text-gray-500 underline">
-            Salir
+            {t("btn_salir")}
           </button>
         )}
       </div>

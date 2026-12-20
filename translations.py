@@ -43,6 +43,8 @@ UI_STRINGS: dict[str, dict[str, str]] = {
     # Sidebar navigation labels (st.Page titles — separate from the on-page
     # st.title() heading, which keeps its emoji inline via title_* above)
     "btn_cerrar": {"es": "Cerrar", "en": "Close"},
+    "btn_salir": {"es": "Salir", "en": "Sign out"},
+    "app_titulo": {"es": "Mi Presupuesto", "en": "My Budget"},
     "tab_presupuesto_personal": {"es": "Personal", "en": "Personal"},
     "tab_presupuesto_hogar": {"es": "Hogar", "en": "Household"},
     "tab_presupuesto_configurar": {"es": "Configurar", "en": "Set up"},

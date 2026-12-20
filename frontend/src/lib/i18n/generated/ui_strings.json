@@ -11,6 +11,10 @@
     "en": "📈 Investments",
     "es": "📈 Inversión"
   },
+  "app_titulo": {
+    "en": "My Budget",
+    "es": "Mi Presupuesto"
+  },
   "btn_archivar": {
     "en": "Archive",
     "es": "Archivar"
@@ -58,6 +62,10 @@
   "btn_reactivar": {
     "en": "Reactivate",
     "es": "Reactivar"
+  },
+  "btn_salir": {
+    "en": "Sign out",
+    "es": "Salir"
   },
   "caption_balance_no_rastreado": {
     "en": "Shared-balance tracking starts {start}; expenses from before that aren't summarized above (they were settled another way), but do show up in the list below.",
