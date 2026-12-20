@@ -201,7 +201,7 @@ LABEL_SHARED_COUPLE_SETTLED = "shared-couple-settled"
 #
 # A partner "ledger account" is a virtual account for the partner's out-of-pocket
 # household spend: not a real bank account, only ever has expense rows, exists
-# purely so the household balance can be computed (see .claude/memory/012).
+# purely so the household balance can be computed.
 # One per currency, since an account has a single currency.
 
 def household_ledger_accounts(conn) -> dict:
@@ -442,7 +442,7 @@ def update_transaction(conn, transaction_id, **fields):
     records provenance (manual/import/email/telegram), not current state."""
     unknown = set(fields) - _TRANSACTION_UPDATABLE_FIELDS
     if unknown:
-        raise ValueError(f"Campos desconocidos en update_transaction: {sorted(unknown)}")
+        raise ValueError(f"Unknown fields in update_transaction: {sorted(unknown)}")
     if not fields:
         return
     if "type" in fields:
@@ -493,7 +493,7 @@ def update_transfer(conn, transfer_id, **fields):
     not a DB-linked child — editing a transfer here does not adjust it."""
     unknown = set(fields) - _TRANSFER_UPDATABLE_FIELDS
     if unknown:
-        raise ValueError(f"Campos desconocidos en update_transfer: {sorted(unknown)}")
+        raise ValueError(f"Unknown fields in update_transfer: {sorted(unknown)}")
     if not fields:
         return
     assignments = ", ".join(f"{name} = %s" for name in fields)
@@ -619,7 +619,7 @@ def update_account(conn, account_id, **fields):
     names raise rather than silently doing nothing."""
     unknown = set(fields) - _ACCOUNT_UPDATABLE_FIELDS
     if unknown:
-        raise ValueError(f"Campos desconocidos en update_account: {sorted(unknown)}")
+        raise ValueError(f"Unknown fields in update_account: {sorted(unknown)}")
     if not fields:
         return
     assignments = ", ".join(f"{name} = %s" for name in fields)
@@ -1067,7 +1067,7 @@ def pending_confirmation_lock(conn, chat_id):
     correct_pending as several parallel tool calls within a single turn;
     each one used to read the batch, append/edit in Python, and overwrite
     the whole row, so concurrent calls clobbered each other and silently
-    dropped movements (see .claude/memory/021-pending-confirmation-race-condition.md).
+    dropped movements.
     Wrap the read + set_pending_confirmation/delete_pending_confirmation
     calls for one movement in this context so they run atomically."""
     with conn.transaction():
@@ -1078,7 +1078,7 @@ def pending_confirmation_lock(conn, chat_id):
 def get_pending_confirmation(conn, chat_id):
     """The movements list for a chat's open /procesar review batch, or None
     if there isn't one. Durable so a Railway redeploy mid-review doesn't
-    silently drop it (see .claude/memory/018-durable-pending-confirmation.md)."""
+    silently drop it."""
     row = conn.execute(
         "SELECT movements FROM pending_confirmation_batches WHERE chat_id = %s",
         (str(chat_id),),
@@ -1161,7 +1161,7 @@ def update_loan(conn, loan_id, **fields):
     so a single PATCH can archive/reactivate alongside other edits."""
     unknown = set(fields) - _LOAN_UPDATABLE_FIELDS
     if unknown:
-        raise ValueError(f"Campos desconocidos en update_loan: {sorted(unknown)}")
+        raise ValueError(f"Unknown fields in update_loan: {sorted(unknown)}")
     if not fields:
         return
     assignments = ", ".join(f"{name} = %s" for name in fields)
@@ -1265,7 +1265,7 @@ def update_investment_policy(conn, policy_id, **fields):
     raise rather than silently doing nothing."""
     unknown = set(fields) - _POLICY_UPDATABLE_FIELDS
     if unknown:
-        raise ValueError(f"Campos desconocidos en update_investment_policy: {sorted(unknown)}")
+        raise ValueError(f"Unknown fields in update_investment_policy: {sorted(unknown)}")
     if not fields:
         return
     assignments = ", ".join(f"{name} = %s" for name in fields)

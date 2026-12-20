@@ -13,7 +13,6 @@ private/**
 !private/**/
 !private/**/README.md
 !private/**/.gitkeep
-!private/user/.env.example
 !private/user/household.example.yaml
 !private/user/rules.example.yaml
 
@@ -21,9 +20,6 @@ private/**
 .venv/
 __pycache__/
 *.pyc
-
-# Streamlit
-.streamlit/secrets.toml
 
 # Bot secrets (Telegram token, Anthropic API key, chat_id) — never commit
 .env

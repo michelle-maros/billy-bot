@@ -2,8 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-// Port of translations.py's get_lang()/set_lang() — Streamlit persists to a
-// gitignored data/.lang file; the browser equivalent is localStorage.
+// The language preference is kept in the browser's localStorage.
 export type Lang = "es" | "en";
 const DEFAULT_LANG: Lang = "es";
 const STORAGE_KEY = "lang";

@@ -112,7 +112,7 @@ def check_database():
     accts = count("SELECT count(*) AS n FROM accounts")
     if not accts:
         add(TODO, "Accounts", "none yet",
-            "Create the user's accounts (app Cuentas page, or the Excel template in README step 7)")
+            'python scripts/add_account.py --name "..." --currency EUR (add --type credit_card for cards)')
     else:
         add(OK, "Accounts", f"{accts} accounts")
 

@@ -7,14 +7,14 @@ description: Generate a point-in-time monthly, quarterly, or annual financial re
 
 Adapted from the `report-generator` agent in
 [danielrosehill/Claude-Budgeting-Plugin](https://github.com/danielrosehill/Claude-Budgeting-Plugin).
-The Streamlit app already shows live numbers — this skill's value is the
+The web dashboard already shows live numbers — this skill's value is the
 **saved snapshot**: what things looked like at this point in time, and how
 that compares to previous snapshots, which the live dashboard can't show on
 its own.
 
 ## Data model reminder
 
-- DB: the live Supabase Postgres database (`DATABASE_URL`), via `db/db.py` / `db/queries.py` — `data/budget.db` is only a frozen July-2026 backup, never read it as current data.
+- DB: the live Supabase Postgres database (`DATABASE_URL`), via `db/db.py` / `db/queries.py`.
 - Reuse `get_account_balances`, `monthly_totals`, `spend_by_category`,
   `spend_vs_budget_current_month` — don't re-derive SQL that already exists.
 - Goals: read from `private/user/outputs/goals/active/` (see the `goal-tracker` skill).

@@ -13,4 +13,4 @@ data.
 
 These are point-in-time markdown records for your own reference (a history
 you can scroll back through) — the live source of truth is always
-`data/budget.db`, viewed through the Streamlit app.
+your database, viewed through the web app.

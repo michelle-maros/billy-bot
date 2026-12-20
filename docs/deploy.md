@@ -10,8 +10,10 @@ or key into a chat: put it in the place named in each step.
 ## 0. Your own copy on GitHub
 
 Railway and Vercel deploy from a GitHub repository. Create a **private**
-repository on your own GitHub account and push this folder to it (or fork this
-repo and make the fork private). Your personal files (`.env`, `private/user/`)
+repository on your own GitHub account and push this folder to it. If you have
+never used git, ask Claude to do it for you: it creates the empty repository
+with you and runs the push commands. You can also fork this repo and make the
+fork private. Your personal files (`.env`, `private/user/`)
 are ignored by git and never leave your computer.
 
 ## 1. Supabase (database and login)
@@ -28,8 +30,12 @@ are ignored by git and never leave your computer.
 4. Login: **Authentication**, then **Sign In / Providers**. Make sure **Email** is
    enabled and turn **off** "Allow new users to sign up".
 5. **Authentication**, then **Users**, then **Add user**. Create your own user
-   with your email and a password. This is how you will log in.
-6. Back on your computer, create the tables and categories (README steps 3 and 4)
+   with your email and a password, and tick **Auto Confirm User** so you do not
+   have to wait for a confirmation email. This is how you will log in.
+6. **Authentication**, then **URL Configuration**. Set **Site URL** to your
+   website address from part 3 (come back to this after step 3.4). Without it the
+   "forgot my password" link points to the wrong place.
+7. Back on your computer, create the tables and categories (README step 3)
    against this database.
 
 ## 2. The API (Railway)

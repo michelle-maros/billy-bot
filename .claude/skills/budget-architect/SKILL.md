@@ -13,7 +13,7 @@ needed unless you want a rationale write-up too.
 
 ## Data model reminder
 
-- DB: the live Supabase Postgres database (`DATABASE_URL`), via `db/db.py` / `db/queries.py` — `data/budget.db` is only a frozen July-2026 backup, never read it as current data.
+- DB: the live Supabase Postgres database (`DATABASE_URL`), via `db/db.py` / `db/queries.py`.
 - `budgets(category_id, currency, monthly_amount, effective_month)` — a budget
   is **time-scoped**: `effective_month` ('YYYY-MM') is the month it starts
   applying, and it **carries forward** to later months until a newer row (same

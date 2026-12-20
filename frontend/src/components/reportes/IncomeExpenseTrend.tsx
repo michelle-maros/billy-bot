@@ -6,8 +6,7 @@ import { useMonthlyTotals } from "@/lib/api/hooks/monthlyTotals";
 import { useT } from "@/lib/i18n/useT";
 import { fmtAmount } from "@/lib/format";
 
-// Streamlit shows a grouped Plotly bar chart (income vs. expense per month,
-// all months, x-axis). No charting library here (same call as
+// Grouped bars: income vs. expense per month, all months. No charting library here (same call as
 // SpendByCategoryChart) — one row per month, two proportional bars each,
 // scaled against the max across every month/series so bars stay comparable
 // across the whole list, not just within a row. Most recent month first.

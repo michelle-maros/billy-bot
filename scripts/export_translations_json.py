@@ -16,8 +16,7 @@ commit the result) whenever translations.py changes:
     source .venv/bin/activate
     python scripts/export_translations_json.py
 
-As of Phase 5 (2026-08-06), translations.py is pure data — no Streamlit
-dependency, no functions, just UI_STRINGS/CATEGORY_ES. This
+translations.py is pure data: no functions, just UI_STRINGS/CATEGORY_ES. This
 script's only remaining consumers are itself and scripts/seed_categories.py.
 """
 import json

@@ -1,8 +1,6 @@
 """Generate a blank, fillable Excel template for bootstrapping a new database.
 
-Part of Phase 6 ("shareable template") — the gap the roadmap flagged as
-"there is still no documented path from a fresh clone to a populated
-database." Companion to `scripts/import_excel_template.py`, which reads a
+The documented path from a fresh clone to a populated database. Companion to `scripts/import_excel_template.py`, which reads a
 filled-in copy of this template.
 
 The category dropdown is built from `scripts/seed_categories.py`'s static
@@ -94,9 +92,8 @@ GENERIC_SUBCATEGORY_ALLOWLIST: dict[str, set[str] | None] = {
     "Miscellaneous": None,
 }
 
-# Kept in sync by hand with frontend/src/lib/constants.ts and the CURRENCIES
-# lists in app_pages/-era Streamlit code (now gone) — there's no single
-# shared source for this list anywhere in the codebase, Python or TS.
+# Kept in sync by hand with frontend/src/lib/constants.ts — there's no single
+# shared source for this list across Python and TS.
 CURRENCIES = ["COP", "USD", "EUR", "MXN", "PEN"]
 ACCOUNT_TYPES = ["cash", "credit_card", "investment"]
 PAYMENT_TYPES = ["cash", "credit_card", "transfer"]

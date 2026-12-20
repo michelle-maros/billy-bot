@@ -24,8 +24,7 @@ first; --commit is a separate, explicit step.
     python scripts/import_excel_template.py --dry-run
     python scripts/import_excel_template.py --commit
 
-This is meant to run once against an empty-ish database (mirrors
-scripts/legacy/import_wallet_csv.py's one-off nature) — there's no dedup key
+This is meant to run once against an empty-ish database (a one-off load) — there's no dedup key
 for transactions, so re-running --commit against a database that already has
 imported data would double every row. --commit refuses to run if the
 database already has transactions, unless --force is also passed.
@@ -226,11 +225,11 @@ def validate_transfers(df: pd.DataFrame, known_accounts: set[str]) -> tuple[list
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--file", default=str(DEFAULT_PATH), help="ruta al .xlsx llenado")
+    parser.add_argument("--file", default=str(DEFAULT_PATH), help="path to the filled-in .xlsx")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--dry-run", action="store_true", help="valida sin escribir nada")
-    mode.add_argument("--commit", action="store_true", help="valida y escribe en la base")
-    parser.add_argument("--force", action="store_true", help="permite --commit aunque ya haya transacciones")
+    mode.add_argument("--dry-run", action="store_true", help="validate without writing anything")
+    mode.add_argument("--commit", action="store_true", help="validate and write to the database")
+    parser.add_argument("--force", action="store_true", help="allow --commit even if transactions already exist")
     args = parser.parse_args()
 
     path = Path(args.file)
@@ -263,7 +262,8 @@ def main():
             sys.exit(1)
 
         print("Validation OK:")
-        print(f"  Accounts:       {len(account_rows)} new ({len(existing_accounts)} already existed)")
+        new_accounts = [r for r in account_rows if r["name"] not in existing_accounts]
+        print(f"  Accounts:       {len(new_accounts)} new ({len(account_rows) - len(new_accounts)} already existed)")
         print(f"  Transactions:   {len(tx_rows)}")
         print(f"  Transfers:      {len(transfer_rows)}")
 
@@ -297,8 +297,8 @@ def main():
             )
 
         print(
-            f"\nImportado: {len(account_rows)} cuentas, {len(tx_rows)} transacciones, "
-            f"{len(transfer_rows)} transferencias."
+            f"\nImported: {len(account_rows)} accounts, {len(tx_rows)} transactions, "
+            f"{len(transfer_rows)} transfers."
         )
     finally:
         conn.close()

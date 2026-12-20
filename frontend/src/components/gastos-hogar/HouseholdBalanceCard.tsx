@@ -8,7 +8,7 @@ import { useT } from "@/lib/i18n/useT";
 import { fmtAmount } from "@/lib/format";
 
 // info_le_debe is stored as "**{owed_by}** le debe a **{other}** {amount}."
-// (translations.py, meant for Streamlit's Markdown renderer). This frontend
+// (translations.py, written for a Markdown renderer). This frontend
 // has no Markdown layer anywhere else, so render the **bold** spans by hand
 // rather than showing the literal asterisks.
 function renderBold(text: string) {

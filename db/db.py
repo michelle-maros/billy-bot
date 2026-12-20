@@ -70,7 +70,7 @@ def release_connection(conn: psycopg.Connection) -> None:
 def init_db(conn: psycopg.Connection) -> None:
     """No-op: schema lives in db/schema_postgres.sql, applied once out-of-band
     via scripts/migrate_sqlite_to_supabase.py. Kept so existing call sites
-    (Streamlit pages, bot handlers) don't need editing."""
+    (bot handlers, scripts) don't need editing."""
     return
 
 

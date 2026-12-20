@@ -7,16 +7,10 @@ know, are the owner's own data: their translations live in the database
 (accounts.name_en, categories.name_es — set with scripts/seed_rules.py), so
 this file carries nothing owner-specific.
 
-Pure data now — no functions. Until Phase 5 (2026-08-06) this module also
-held the Streamlit app's t()/get_lang()/set_lang() (session-state-backed,
-persisted to a gitignored data/.lang file); those died with app.py and
-app_pages/, since frontend/src/lib/i18n/useT.ts + LangContext.tsx
-(localStorage-backed) are the only remaining consumer of language state.
-The two scripts that still import this module
-(scripts/seed_categories.py, scripts/export_translations_json.py) only ever
-touched the raw dicts, never those functions — recover the Streamlit-era
-versions from git history if some other Python consumer ever needs them
-again.
+Pure data, no functions. The frontend (frontend/src/lib/i18n/useT.ts +
+LangContext.tsx, localStorage-backed) owns the language state. The two
+scripts that import this module (scripts/seed_categories.py,
+scripts/export_translations_json.py) only touch the raw dicts.
 """
 
 UI_STRINGS: dict[str, dict[str, str]] = {
@@ -334,8 +328,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
 # English category/subcategory name -> Spanish. Categories are stored in
 # English (see CLAUDE.md); this is a display-only translation, never
 # written back to the database. Generated from the full taxonomy in
-# scripts/legacy/migrate_categories.py plus the Meals subcategory added
-# under Travel afterward.
+# the full category taxonomy in scripts/seed_categories.py.
 CATEGORY_ES: dict[str, str] = {
     # Top-level
     "Food & Dining": "Comida y restaurantes",

@@ -1,13 +1,12 @@
 """BillyBot's Telegram front end: webhook + tool-using agent loop.
 
-Replaces the n8n Cloud workflow (see docs/telegram-bot.md)
-with the equivalent ~3 moving parts n8n actually contributed — a Telegram
-trigger, a chat_id gate, and an agent loop — while every business rule stays
-where it already was, in api/main.py and db/queries.py. Because the agent
-runs in-process, its tools call those endpoint functions directly instead of
-making n8n's HTTP round trip back into this same service.
+Three moving parts — a Telegram trigger, a chat_id gate, and an agent loop —
+while every business rule stays where it lives, in api/main.py and
+db/queries.py. Because the agent runs in-process, its tools call those
+endpoint functions directly instead of making an HTTP round trip back into
+this same service (see docs/telegram-bot.md).
 
-Two safety properties carried over from the n8n design, unchanged:
+Two safety properties:
   * chat_id is always injected server-side from the Telegram update, never
     taken from the model, so the agent can't act on another chat's state.
   * Confirm/cancel are deterministic button branches that call
@@ -374,8 +373,7 @@ def _tool_result_text(name: str, args: dict, chat_id: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# System prompt — ported verbatim from the n8n agent node so the bot's voice
-# and rules don't change with the move. Split into a static half (cacheable)
+# System prompt — the bot's voice and rules. Split into a static half (cacheable)
 # and a volatile half (today + in-flight state), because prompt caching keys
 # on an exact prefix.
 # ---------------------------------------------------------------------------

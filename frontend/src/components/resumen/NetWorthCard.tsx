@@ -7,11 +7,11 @@ import { useAccountBalances } from "@/lib/api/hooks/accounts";
 import { useT } from "@/lib/i18n/useT";
 import { fmtAmount } from "@/lib/format";
 
-// Deliberate, documented gap (see the Phase 4 plan): Streamlit also folds
-// investment policy current values into net worth (policy_current_values()),
+// Deliberate gap: net worth could also fold in
+// investment policy current values (policy_current_values()),
 // which has no dedicated endpoint yet — would need N+1 calls (list + per-
 // policy status). Deferred to whenever Inversiones itself gets built, so
-// this reads lower than the Streamlit dashboard until then.
+// net worth leaves the policy out until then.
 export function NetWorthCard() {
   const { t } = useT();
   const { data, isLoading, error } = useAccountBalances(true);

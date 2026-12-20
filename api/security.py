@@ -1,9 +1,8 @@
 """Auth for the guarded API — two credential kinds gate three route groups
-(see .claude/memory/022-mobile-api-host-vercel-single-tenant-auth.md):
+:
 `require_api_key` for the bot/machine surface (shared secret, internal only),
 `require_user` for the browser/mobile surface (a real Supabase Auth JWT), and
-`require_api_key_or_user` for reads both clients need. See also
-docs/telegram-bot.md.
+`require_api_key_or_user` for reads both clients need.
 
 Note the in-process bot (api/telegram_webhook.py) calls api/main.py's endpoint
 functions directly rather than over HTTP, so these dependencies only gate
@@ -23,7 +22,7 @@ BOT_API_KEY = os.environ.get("BOT_API_KEY") or None
 # Supabase projects (this one included, confirmed via SUPABASE_GET_PROJECT_
 # SIGNING_KEYS on 2026-08-03 — its HS256 key is "previously_used", ES256 is
 # "in_use") sign tokens with an asymmetric key instead, which this shared
-# secret cannot verify at all. Single-tenant, no RLS (see [[017]]): the API
+# secret cannot verify at all. Single-tenant: the API
 # still connects as table owner, so this dependency is a yes/no login gate,
 # not a per-user data filter.
 SUPABASE_JWT_SECRET = os.environ.get("SUPABASE_JWT_SECRET") or None
@@ -100,7 +99,7 @@ def require_user(authorization: str = Header(default=None)) -> dict:
 def require_api_key_or_user(x_api_key: str = Header(default=None), authorization: str = Header(default=None)) -> None:
     """For GET routes both BillyBot (X-API-Key) and the future mobile/browser
     client (Supabase JWT) need — the "shared" group of the three-route-group
-    model in .claude/memory/022-mobile-api-host-vercel-single-tenant-auth.md.
+    model.
     Accepts either credential; do not use this on /context, /pending/*, or
     /email_candidates/*, which are bot conversation state and stay
     require_api_key-only."""

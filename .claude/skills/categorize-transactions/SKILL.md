@@ -12,15 +12,13 @@ in a `transactions/processed/` folder.
 
 ## Data model reminder
 
-- DB: Supabase Postgres (`DATABASE_URL`), the live source of truth since the
-  2026-07-15 migration — `data/budget.db` is now only a frozen historical
-  SQLite backup, not something this skill reads or writes. Access via
+- DB: Postgres (`DATABASE_URL`), the live source of truth. Access via
   `db/db.py` (`get_connection`; `init_db` is a no-op kept for call-site
   compatibility) and `db/queries.py` (`get_transactions`, `add_category`,
   etc.) — reuse those helpers from a `python3 -c` one-liner or a scratch
   script rather than hand-rolling new SQL.
-- `transactions.needs_review = 1` marks rows the CSV importer couldn't pair
-  into a clean transfer (see `scripts/legacy/import_wallet_csv.py`) — these usually
+- `transactions.needs_review = 1` marks rows an import couldn't pair
+  into a clean transfer — these usually
   still have a *plausible* category already (often "Transfer, withdraw") but
   deserve a human look.
 - Categories live in the `categories` table, referenced by `category_id`.

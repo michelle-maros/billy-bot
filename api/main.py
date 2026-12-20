@@ -109,7 +109,7 @@ load_dotenv()
 # The partner's Telegram chat.
 TELEGRAM_ALLOWED_CHAT_ID_PARTNER = os.environ.get("TELEGRAM_ALLOWED_CHAT_ID_PARTNER") or None
 
-app = FastAPI(title="BillyBot Guarded API")
+app = FastAPI(title="Personal Budget Manager API")
 log = logging.getLogger("billybot")
 
 
@@ -522,8 +522,8 @@ def create_account(body: AccountCreateIn):
         # `RETURNING id` fire on the conflict branch too. Re-posting an
         # existing name returns 201 with that account's existing id, but
         # silently ignores whatever `currency`/`account_type` this call
-        # passed — it does NOT overwrite them. This matches how the
-        # Streamlit "add account" form has always behaved. A client that
+        # passed — it does NOT overwrite them. This is the long-standing
+        # behaviour of account creation. A client that
         # wants to change an existing account's currency/type must call
         # PATCH /accounts/{id}, not re-POST the same name.
         new_id = add_account(conn, body.name, body.currency, account_type=body.account_type)
@@ -660,8 +660,7 @@ def monthly_totals_endpoint(currency: Optional[str] = None):
 # Transaction CRUD — the direct write path for the browser/mobile client.
 # Unlike the staging endpoints below (bot-only, commit via /pending/confirm),
 # these write straight to the ledger, gated by require_user (Supabase JWT)
-# rather than the bot's X-API-Key. This is the first slice of what the
-# roadmap's Phase 3 calls the biggest structural gap: before this, nothing —
+# rather than the bot's X-API-Key. Before this, nothing —
 # not the API, not db/queries.py — could list, edit, or delete a transaction.
 # ---------------------------------------------------------------------------
 
@@ -1001,7 +1000,7 @@ class LoanCreateIn(BaseModel):
     # loan_amortization_status divides by term_months (both branches) — a
     # zero or negative value would ZeroDivisionError every subsequent GET
     # /loans, not just this row, since the list endpoint computes status for
-    # every loan. The Streamlit form enforces min_value=1; this is the same
+    # every loan. The web form enforces min_value=1 and this is the same
     # guard for the write path that bypasses it.
     term_months: int = Field(gt=0)
     monthly_insurance: float = Field(default=0.0, ge=0)

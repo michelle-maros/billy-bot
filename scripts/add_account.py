@@ -19,6 +19,7 @@ from db.db import get_connection
 from db.queries import add_account
 
 ACCOUNT_TYPES = ("cash", "credit_card", "investment")
+SUPPORTED_CURRENCIES = ("COP", "EUR", "USD", "MXN", "PEN")  # what the web forms offer
 
 
 def main():
@@ -27,6 +28,8 @@ def main():
     ap.add_argument("--currency", required=True, help="3-letter code, for example EUR, COP, USD")
     ap.add_argument("--type", default="cash", choices=ACCOUNT_TYPES,
                     help="cash (default), credit_card (balance goes negative as you spend) or investment")
+    ap.add_argument("--allow-other-currency", action="store_true",
+                    help="accept a currency the web forms do not offer (the app may not display it well)")
     args = ap.parse_args()
 
     name = args.name.strip()
@@ -35,6 +38,12 @@ def main():
         raise SystemExit("The account name cannot be empty.")
     if len(currency) != 3 or not currency.isalpha():
         raise SystemExit(f"Currency must be a 3-letter code like EUR, got {args.currency!r}.")
+
+    if currency not in SUPPORTED_CURRENCIES and not args.allow_other_currency:
+        raise SystemExit(
+            f"{currency} is not one of the currencies the app supports ({', '.join(SUPPORTED_CURRENCIES)}). "
+            "Check for a typo, or add --allow-other-currency if you really need it."
+        )
 
     conn = get_connection()
     existing = conn.execute(

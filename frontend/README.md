@@ -17,8 +17,8 @@ npm run dev
 ### Required: Supabase Auth setup (manual, one-time)
 
 The backend's `require_user` dependency verifies a real Supabase Auth JWT —
-this only works once Supabase Auth is actually configured, which is **not
-done yet**. This is deliberately a manual step: per project convention,
+this only works once Supabase Auth is actually configured, which you
+set up once. This is deliberately a manual step: per project convention,
 Claude never handles login credentials. Do this once, in Supabase's own UI:
 
 1. Supabase dashboard → **Authentication → Providers** → confirm **Email**
@@ -60,8 +60,7 @@ itself is wired correctly before touching auth.
 
 `src/lib/i18n/generated/*.json` is committed, generated output — never edit
 those files by hand. They're produced by `../scripts/export_translations_json.py`,
-which reads `../translations.py` (the single source of truth for both the
-Streamlit app and this frontend). Re-run that script and commit the result
+which reads `../translations.py` (the single source of truth for the UI strings). Re-run that script and commit the result
 whenever `translations.py` changes.
 
 ## Demo mode (no login, no backend)

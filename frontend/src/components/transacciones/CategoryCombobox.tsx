@@ -15,8 +15,7 @@ type Props = {
 
 // Mirrors app_pages/transacciones.py's inline "+ Nueva categoría" flow: one
 // select with a literal "create new" option; picking it reveals a text
-// input below (picking a different, real category hides it again — same
-// as the Streamlit page, no separate "cancel" control needed). The actual
+// input below (picking a different, real category hides it again, so no separate "cancel" control needed). The actual
 // POST /categories call happens in the parent form's submit handler.
 export function CategoryCombobox({
   categoryId,

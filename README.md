@@ -14,7 +14,12 @@ Currencies are never summed: every balance, budget and report is per currency.
 The bot answers in Spanish. The app has a Spanish/English toggle.
 
 This is a personal project, not financial advice. Use it at your own risk and
-check your numbers.
+check your numbers. MIT license, see [`LICENSE`](LICENSE).
+
+It was built around one person's setup, so some defaults assume Colombia and
+Spain: the bot's prompt (Spanish, "mil" and "k" as thousands), the 4x1000 tax
+logic (inert unless you configure it), and COP as the default in a few forms. Each is documented and changeable, see
+[`CLAUDE.md`](CLAUDE.md), "Known caveats".
 
 Nothing in this repo is personal data. Your own figures live in your database
 and in `private/user/`, which is gitignored (only its empty scaffolding is
@@ -41,6 +46,9 @@ your answers in `private/user/`. `python scripts/setup_check.py` shows at any
 time which stages are done.
 
 ## Setup path for a new user (manual)
+
+You need Python 3.11 or newer, Node.js 20 or newer (only for the website) and git.
+Check with `python3 --version` and `node --version`.
 
 1. **Python environment**
 

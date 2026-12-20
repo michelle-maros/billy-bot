@@ -38,7 +38,7 @@ balances = get_account_balances(conn)
   a decision genuinely spans currencies, say so explicitly and treat them
   as separate pools unless the user gives you an exchange rate to use.
 
-## Key financial principles (kept from the source agent — these are universal, not Wallet-specific)
+## Key financial principles (universal, not specific to one app)
 
 ### Priority framework
 1. **Stability**: emergency fund (3-6 months expenses), eliminate

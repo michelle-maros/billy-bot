@@ -11,7 +11,7 @@ Adapted from the `goal-tracker` agent in
 **Stopgap notice**: there's no `goals` table in the database yet, so
 this skill tracks goals as markdown files under `private/user/outputs/goals/`, same as
 the source repo's approach. This should eventually become a real table +
-a "Metas" page in the Streamlit app — until then, this is the interim
+a goals page in the web app — until then, this is the interim
 solution. Flag to the user if they're setting up many goals that it might
 be worth building the DB version.
 

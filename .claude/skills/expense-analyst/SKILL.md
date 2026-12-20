@@ -13,7 +13,7 @@ alone can't say.
 
 ## Data model reminder
 
-- DB: the live Supabase Postgres database (`DATABASE_URL`), via `db/db.py` / `db/queries.py` — `data/budget.db` is only a frozen July-2026 backup, never read it as current data.
+- DB: the live Supabase Postgres database (`DATABASE_URL`), via `db/db.py` / `db/queries.py`.
 - Reuse `spend_by_category`, `monthly_totals`, `spend_vs_budget_current_month`
   from `db/queries.py` rather than re-deriving SQL from scratch.
 - For **"real personal spend"** (what a savings/spending analysis should use,

@@ -63,8 +63,8 @@ that save the person work, saying why and asking permission:
 Right after the categories step, offer the demo: it shows the real screens with
 invented data, so the person understands what they are building before the
 online part. Run `cd frontend && npm install && npm run dev:demo` (the first run
-takes a minute), then tell them to open `http://localhost:3000` and describe what
-they see. It does not use their database or any login. The demo only works with
+takes a minute), then tell them to open `http://localhost:3000` (exactly `localhost`, not
+`127.0.0.1`, which the dev server blocks) and describe what they see. It does not use their database or any login. The demo only works with
 `npm run dev:demo`, not in a production build.
 
 ## The steps
@@ -148,5 +148,4 @@ say what you changed.
   (`cash`, `credit_card`, `transfer` and `expense`, `income`) and fix the call.
 - `seed_rules.py` or `seed_household.py` says an account does not exist: create
   the accounts first (step 6).
-- `payment_type` must be `cash`, `credit_card` or `transfer`.
 - Run `python scripts/setup_check.py` whenever you are unsure where things stand.

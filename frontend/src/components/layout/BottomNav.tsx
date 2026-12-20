@@ -11,13 +11,16 @@ import { PRIMARY_NAV, SECONDARY_NAV } from "@/lib/nav";
 export function BottomNav() {
   const pathname = usePathname();
   const { t } = useT();
-  const [moreOpen, setMoreOpen] = useState(false);
+  // The sheet is open for one path only, so it closes by itself on navigation
+  // without an effect that sets state.
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const moreOpen = openPath !== null && openPath === pathname;
+  const setMoreOpen = (open: boolean) => setOpenPath(open ? (pathname ?? "") : null);
 
-  // Close the sheet on navigation and on Escape.
-  useEffect(() => setMoreOpen(false), [pathname]);
+  // Close the sheet on Escape.
   useEffect(() => {
     if (!moreOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMoreOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenPath(null);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [moreOpen]);
@@ -81,7 +84,7 @@ export function BottomNav() {
         <button
           type="button"
           aria-expanded={moreOpen}
-          onClick={() => setMoreOpen((open) => !open)}
+          onClick={() => setMoreOpen(!moreOpen)}
           className={`${tab} ${inMore || moreOpen ? on : off}`}
         >
           <span className="text-xl leading-none">⋯</span>

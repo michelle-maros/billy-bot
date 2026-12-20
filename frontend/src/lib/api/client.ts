@@ -31,6 +31,10 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
     // covers both "never logged in" and "session expired mid-use" the same
     // way, rather than trying to guess expiry client-side.
     if (supabase) await supabase.auth.signOut();
+    // A full page load on purpose: it drops every cached query and in-memory
+    // session, which a client-side router push would keep. This module is not a
+    // React component, so the router hook is not available here either.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     if (typeof window !== "undefined") window.location.href = "/login";
     throw new ApiError(401, "No autorizado");
   }

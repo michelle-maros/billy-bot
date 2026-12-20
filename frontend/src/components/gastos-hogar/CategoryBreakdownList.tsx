@@ -6,7 +6,7 @@ import { useHouseholdSpendByCategory } from "@/lib/api/hooks/household";
 import { useT } from "@/lib/i18n/useT";
 import { fmtAmount } from "@/lib/format";
 
-// Streamlit shows a bar chart here (st.bar_chart). No charting library is
+// A bar chart would fit here, but no charting library is
 // installed in frontend/ (same call made for Inversiones) — a sorted list
 // with proportional bars covers the same "who's the biggest chunk" read
 // without a new dependency.

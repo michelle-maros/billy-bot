@@ -6,7 +6,7 @@ import { useSpendByCategory } from "@/lib/api/hooks/spendByCategory";
 import { useT } from "@/lib/i18n/useT";
 import { fmtAmount } from "@/lib/format";
 
-// Streamlit shows a horizontal Plotly bar chart, top 20 categories. No
+// Horizontal bars, top 20 categories. No
 // charting library is installed in frontend/ (same call already made for
 // Inversiones and Gastos Hogar) — a sorted list with proportional bars
 // covers the same "what's biggest" read without a new dependency.

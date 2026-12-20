@@ -7,15 +7,13 @@ Two jobs in one script, deliberately separable:
    SQLite, and idempotent: every statement is CREATE ... IF NOT EXISTS or
    DROP+CREATE VIEW, so re-running also picks up tables added after the first
    migration instead of silently skipping them.
-2. **Copy the rows from the old SQLite db** — the one-time job, already done on
-   2026-07-15. Non-destructive to the source: opens budget.db read-only and
+2. **Copy the rows from an old SQLite db** — an optional one-time job for
+   people migrating from a SQLite version, skipped when there is no file. Non-destructive to the source: opens budget.db read-only and
    never deletes it. Guarded so a partial prior run doesn't duplicate rows
    (see `_table_empty`).
 
 Job 2 is skipped when there's no SQLite file to copy from, which is the normal
-state now — budget.db is a frozen backup, not live data. It used to abort the
-whole script, which meant losing the ability to apply schema changes the moment
-that file moved or went away.
+state for a fresh install. A missing SQLite file never stops the schema job.
 
 Usage:
     source .venv/bin/activate
@@ -38,9 +36,7 @@ load_dotenv()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = REPO_ROOT / "db" / "schema_postgres.sql"
 
-# Searched in order when --sqlite isn't given. The second entry is where the
-# roadmap's Phase 1 relocates data/ to; listing both means that move won't take
-# schema migrations down with it.
+# Searched in order when --sqlite isn't given. Only used by the optional one-time copy.
 SQLITE_CANDIDATES = [
     REPO_ROOT / "data" / "budget.db",
     REPO_ROOT / "private" / "user" / "data" / "budget.db",

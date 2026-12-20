@@ -1,8 +1,7 @@
 """Point BillyBot's Telegram token at a webhook URL (or inspect/clear it).
 
 Telegram allows exactly one webhook per bot token, so this script is also the
-cutover and the rollback switch between the FastAPI bot and any previous host
-(n8n, etc.) — whoever is registered gets the traffic.
+switch between hosts: whoever is registered gets the traffic.
 
     python scripts/set_telegram_webhook.py info
     python scripts/set_telegram_webhook.py set https://<railway-host>/telegram/webhook
