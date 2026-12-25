@@ -29,6 +29,10 @@ Nothing in this repo is personal data. Your own figures live in your database
 and in `private/user/`, which is gitignored (only its empty scaffolding is
 tracked).
 
+## Product direction
+
+BillyBot's long-term goal is personal and shared wealth management for individuals, couples and families, with private-by-default personal finances and explicitly shared budgets, goals and expenses. See [the product vision and roadmap](docs/product-vision.md) for the guiding principles and planned evolution. This describes the target direction rather than current functionality.
+
 ## Project structure
 
 ```

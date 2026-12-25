@@ -5,6 +5,10 @@ database: a mobile web frontend (Next.js, `frontend/`), an optional Telegram bot
 (`api/telegram_webhook.py`) and the Claude Code skills and scripts in this repo.
 See [README.md](README.md) for setup.
 
+## Product direction
+
+Read [docs/product-vision.md](docs/product-vision.md) before proposing improvements or making architecture decisions. BillyBot is evolving into a personal and shared wealth-management product for individuals, couples and families. Align proposals with its ownership, space/membership, privacy and accounting principles; treat the implementation notes below as the current state, not the target architecture. Keep the two-person MVP compatible with the longer-term multi-member model.
+
 ## Rules that affect almost everything
 
 - **Never sum across currencies.** COP, EUR, USD, MXN and PEN stay separate in
